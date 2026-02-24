@@ -1,0 +1,62 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Arbitraje IA - Robótica</title>
+    <style>
+        body {
+            font-family: Arial;
+            background-color: #111;
+            color: white;
+            text-align: center;
+            padding: 40px;
+        }
+
+        h1 {
+            color: #00ffcc;
+        }
+
+        .card {
+            background: #222;
+            padding: 20px;
+            margin: 20px auto;
+            width: 400px;
+            border-radius: 10px;
+        }
+
+        button {
+            padding: 10px 20px;
+            background: #00ffcc;
+            border: none;
+            cursor: pointer;
+            font-weight: bold;
+        }
+
+        input {
+            margin: 20px;
+        }
+    </style>
+</head>
+<body>
+
+<h1>Arbitraje IA - Combate de Robots</h1>
+
+<form action="/analizar" method="post" enctype="multipart/form-data">
+    <input type="file" name="video" required>
+    <br>
+    <button type="submit">Analizar Combate</button>
+</form>
+
+{% if resultado %}
+
+<div class="card">
+    <h2>Resultado del Combate</h2>
+    <p><strong>Ganador:</strong> {{ resultado.ganador }}</p>
+    <p><strong>Segundos de inmovilidad:</strong> {{ resultado.segundos_inmovilidad }}</p>
+    <p><strong>Motivo:</strong> {{ resultado.motivo }}</p>
+    <p><strong>Análisis real:</strong> {{ resultado.analisis_real }}</p>
+</div>
+
+{% endif %}
+
+</body>
+</html>
